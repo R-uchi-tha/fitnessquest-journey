@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark gaming theme - Electric neon */
+    --background: 225 25% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 225 30% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 225 30% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 160 100% 50%;
+    --primary-foreground: 225 25% 8%;
+
+    --secondary: 280 100% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 225 20% 18%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 45 100% 60%;
+    --accent-foreground: 225 25% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 225 20% 20%;
+    --input: 225 20% 15%;
+    --ring: 160 100% 50%;
+
+    --radius: 1rem;
+
+    /* Custom gaming colors */
+    --xp-bar: 160 100% 50%;
+    --xp-glow: 160 100% 70%;
+    --streak-fire: 25 100% 55%;
+    --level-gold: 45 100% 50%;
+    --badge-bronze: 30 60% 50%;
+    --badge-silver: 0 0% 75%;
+    --badge-gold: 45 100% 50%;
+    --badge-platinum: 200 30% 80%;
+    --badge-diamond: 200 100% 70%;
+    --success: 160 100% 50%;
+    --neon-pink: 320 100% 60%;
+    --neon-blue: 200 100% 60%;
+    --neon-purple: 280 100% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(160, 100%, 50%), hsl(200, 100%, 60%));
+    --gradient-xp: linear-gradient(90deg, hsl(160, 100%, 50%), hsl(200, 100%, 60%), hsl(280, 100%, 60%));
+    --gradient-fire: linear-gradient(135deg, hsl(25, 100%, 55%), hsl(45, 100%, 60%));
+    --gradient-card: linear-gradient(145deg, hsl(225, 30%, 14%), hsl(225, 30%, 10%));
+    --gradient-hero: linear-gradient(180deg, hsl(225, 25%, 8%) 0%, hsl(225, 30%, 12%) 100%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 20px hsl(160 100% 50% / 0.3);
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.4);
+    --shadow-neon: 0 0 40px hsl(160 100% 50% / 0.2), 0 0 80px hsl(200 100% 60% / 0.1);
+
+    --sidebar-background: 225 30% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 160 100% 50%;
+    --sidebar-primary-foreground: 225 25% 8%;
+    --sidebar-accent: 225 20% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 225 20% 20%;
+    --sidebar-ring: 160 100% 50%;
+  }
+
+  .dark {
+    --background: 225 25% 8%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-rajdhani antialiased;
+    background: 
+      radial-gradient(ellipse at 20% 20%, hsl(280 100% 60% / 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, hsl(160 100% 50% / 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, hsl(200 100% 60% / 0.05) 0%, transparent 70%),
+      hsl(var(--background));
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-rajdhani {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .text-gradient-xp {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-xp);
+  }
+
+  .text-gradient-fire {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-fire);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .bg-gradient-xp {
+    background: var(--gradient-xp);
+  }
+
+  .bg-gradient-fire {
+    background: var(--gradient-fire);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-neon {
+    box-shadow: var(--shadow-neon);
+  }
+
+  .glow-primary {
+    filter: drop-shadow(0 0 8px hsl(160 100% 50% / 0.5));
+  }
+
+  .glow-accent {
+    filter: drop-shadow(0 0 8px hsl(45 100% 60% / 0.5));
+  }
+
+  .glow-fire {
+    filter: drop-shadow(0 0 8px hsl(25 100% 55% / 0.5));
+  }
+
+  .glass {
+    @apply backdrop-blur-xl bg-card/80 border border-border/50;
+  }
+
+  .glass-strong {
+    @apply backdrop-blur-2xl bg-card/90 border border-border/60;
+  }
+
+  .neon-border {
+    @apply border border-primary/30;
+    box-shadow: 
+      inset 0 0 20px hsl(160 100% 50% / 0.05),
+      0 0 20px hsl(160 100% 50% / 0.1);
+  }
+
+  .badge-bronze {
+    @apply bg-gradient-to-br from-amber-700 to-amber-900;
+  }
+
+  .badge-silver {
+    @apply bg-gradient-to-br from-gray-300 to-gray-500;
+  }
+
+  .badge-gold {
+    @apply bg-gradient-to-br from-yellow-400 to-amber-600;
+  }
+
+  .badge-platinum {
+    @apply bg-gradient-to-br from-cyan-200 to-cyan-400;
+  }
+
+  .badge-diamond {
+    @apply bg-gradient-to-br from-blue-300 via-purple-300 to-pink-300;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background-size: 200% 100%;
+  }
+
+  .animate-fire {
+    animation: fire 0.5s ease-in-out infinite alternate;
+  }
+
+  .animate-level-up {
+    animation: level-up 0.6s ease-out;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(160 100% 50% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(160 100% 50% / 0.5), 0 0 60px hsl(200 100% 60% / 0.3);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fire {
+  0% {
+    filter: drop-shadow(0 0 4px hsl(25 100% 55% / 0.8));
+  }
+  100% {
+    filter: drop-shadow(0 0 12px hsl(45 100% 60% / 1));
+  }
+}
+
+@keyframes level-up {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.2);
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
