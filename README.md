@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FitQuest Journey
 
 A fitness tracking application built with React, TypeScript, and Vite.
@@ -52,3 +53,6 @@ bun build
 ## License
 
 MIT
+=======
+# fitnessquest
+>>>>>>> 88dbdac4369240b2e53443e2d6a2aca568b7e6a8
